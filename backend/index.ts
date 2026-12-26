@@ -1,12 +1,8 @@
-import express from "express";
-import { db } from "./src/index.js";
+import app from "./app.ts";
+import { db } from "./src/index.ts";
 import { sql } from "drizzle-orm";
 
-const app = express();
-
-app.use(express.json());
-
-app.get("/api/health", async (req, res) => {
+app.get("/api/health", async (_req, res) => {
   await db.execute(sql`SELECT 1`);
 
   res.status(200).json({
