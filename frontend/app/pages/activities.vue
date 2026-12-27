@@ -12,7 +12,15 @@ const {
   error,
 } = await useFetch<Activity[]>("http://localhost:3001/api/activities");
 
-console.log(error.value);
+const dateFormatter = new Intl.DateTimeFormat("sv-SE", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "Europe/Stockholm",
+});
+
+function formatDateTime(value: string) {
+  return dateFormatter.format(new Date(value));
+}
 </script>
 
 <template>
@@ -22,7 +30,8 @@ console.log(error.value);
   <p v-else-if="activities?.length === 0"></p>
   <ul v-else>
     <li v-for="activity in activities" :key="activity.id">
-      {{ activity.title }}, {{ activity.startsAt }} - {{ activity.endsAt }}
+      {{ activity.title }}, {{ formatDateTime(activity.startsAt) }} -
+      {{ formatDateTime(activity.endsAt) }}
     </li>
   </ul>
 </template>
