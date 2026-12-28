@@ -1,10 +1,5 @@
 <script setup lang="ts">
-interface Activity {
-  id: number;
-  title: string;
-  startsAt: string;
-  endsAt: string;
-}
+import type { Activity } from "../../../interfaces/activities";
 
 const {
   data: activities,
