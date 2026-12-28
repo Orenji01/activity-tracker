@@ -26,8 +26,8 @@ function formatDateTime(value: string) {
 <template>
   <h1>Aktiviteter</h1>
   <p v-if="status === 'pending'">Laddar...</p>
-  <p v-else-if="error">Kunde inte hämta Aktiviteter</p>
-  <p v-else-if="activities?.length === 0"></p>
+  <p v-else-if="error">Kunde inte hämta aktiviteter</p>
+  <p v-else-if="activities?.length === 0">Finns inga aktiviteter</p>
   <ul v-else>
     <li v-for="activity in activities" :key="activity.id">
       {{ activity.title }}, {{ formatDateTime(activity.startsAt) }} -
