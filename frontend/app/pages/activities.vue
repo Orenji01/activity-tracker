@@ -30,8 +30,10 @@ function formatDateTime(value: string) {
   <p v-else-if="activities?.length === 0">Finns inga aktiviteter</p>
   <ul v-else>
     <li v-for="activity in activities" :key="activity.id">
-      {{ activity.title }}, {{ formatDateTime(activity.startsAt) }} -
-      {{ formatDateTime(activity.endsAt) }}
+      <NuxtLink to="/activities/:activity.id"
+        >{{ activity.title }}, {{ formatDateTime(activity.startsAt) }} -
+        {{ formatDateTime(activity.endsAt) }}</NuxtLink
+      >
     </li>
   </ul>
 </template>
