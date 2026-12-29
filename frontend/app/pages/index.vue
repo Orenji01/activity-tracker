@@ -1,9 +1,3 @@
 <template>
-  <div>
-    <nav>
-      <ul>
-        <li><NuxtLink to="/activities">Aktiviteter</NuxtLink></li>
-      </ul>
-    </nav>
-  </div>
+  <main><h2>Startsida</h2></main>
 </template>
