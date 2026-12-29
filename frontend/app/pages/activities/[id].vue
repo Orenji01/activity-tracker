@@ -28,7 +28,7 @@ function formatDateTime(value: string) {
   <p v-if="status === 'pending'">Laddar...</p>
   <p v-else-if="error">Kunde inte hämta aktivitet</p>
   <div v-else-if="activity">
-    <h1>{{ activity?.title }}</h1>
+    <h1>{{ activity.title }}</h1>
     <p>
       {{ formatDateTime(activity.startsAt) }} -
       {{ formatDateTime(activity.endsAt) }}
