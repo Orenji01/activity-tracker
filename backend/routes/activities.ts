@@ -16,12 +16,6 @@ activitiesRouter.get("/", async (_req: Request, res: Response) => {
     })
     .from(activities);
 
-  if (!result) {
-    return res.status(404).json({
-      message: "There are no activities available",
-    });
-  }
-
   return res.status(200).json(result);
 });
 

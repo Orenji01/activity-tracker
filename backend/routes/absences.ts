@@ -25,12 +25,6 @@ absencesRouter.get("/", async (req: Request, res: Response) => {
     .innerJoin(participants, eq(absences.participantId, participants.id))
     .innerJoin(activities, eq(absences.activityId, activities.id));
 
-  if (!result) {
-    return res.status(404).json({
-      message: "There are no absences available",
-    });
-  }
-
   return res.status(200).json(result);
 });
 

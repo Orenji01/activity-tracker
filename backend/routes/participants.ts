@@ -14,11 +14,5 @@ participantsRouter.get("/", async (_req: Request, res: Response) => {
     })
     .from(participants);
 
-  if (!result) {
-    return res.status(404).json({
-      message: "There are no participants available",
-    });
-  }
-
   return res.status(200).json(result);
 });
