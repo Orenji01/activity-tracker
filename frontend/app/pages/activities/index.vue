@@ -11,6 +11,7 @@ const {
 <template>
   <main>
     <h2>Aktiviteter</h2>
+    <p>Här ser du kommande och genomförda aktiviteter</p>
     <p v-if="status === 'pending'">Laddar...</p>
     <p v-else-if="error">Kunde inte hämta aktiviteter</p>
     <p v-else-if="activities?.length === 0">Finns inga aktiviteter</p>
