@@ -12,16 +12,6 @@ const {
 } = await useFetch<Activity>(
   `http://localhost:3001/api/activities/${activityId}`,
 );
-
-const dateFormatter = new Intl.DateTimeFormat("sv-SE", {
-  dateStyle: "short",
-  timeStyle: "short",
-  timeZone: "Europe/Stockholm",
-});
-
-function formatDateTime(value: string) {
-  return dateFormatter.format(new Date(value));
-}
 </script>
 
 <template>
