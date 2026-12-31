@@ -1,7 +1,7 @@
 import type { Activity } from "./activities";
 import type { Participant } from "./participants";
 
-interface Absence {
+export interface Absence {
   id: number;
   reason: string;
   note: string | null;
