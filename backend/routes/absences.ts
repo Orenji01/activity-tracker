@@ -3,7 +3,7 @@ import { db } from "../src/index.ts";
 import { absences, participants, activities } from "../src/db/schema.ts";
 import { eq } from "drizzle-orm";
 import type { Request, Response } from "express";
-import { Absence } from "../schemas/absences.ts";
+import { schema } from "../schemas/absences.ts";
 
 export const absencesRouter = Router();
 
@@ -29,7 +29,7 @@ absencesRouter.get("/", async (req: Request, res: Response) => {
 });
 
 absencesRouter.post("/", async (req: Request, res: Response) => {
-  const request = Absence.safeParse(req.body);
+  const request = schema.safeParse(req.body);
 
   if (!request.success) {
     return res.status(400).json(request.error);

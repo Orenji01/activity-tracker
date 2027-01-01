@@ -1,6 +1,6 @@
 import * as z from "zod";
 
-export const Absence = z.object({
+export const schema = z.object({
   participantId: z.int().positive(),
   activityId: z.int().positive(),
   reason: z.enum(["Sjuk", "Vab", "Annat"]),
