@@ -1,14 +1,19 @@
 import { fakerSV } from "@faker-js/faker";
 import "dotenv/config";
 
-import { participants, absences, activities } from "./schema.ts";
+import {
+  participants,
+  absences,
+  activities,
+  activityRegistrations,
+} from "./schema.ts";
 import { sql } from "drizzle-orm";
 import { db } from "../index.ts";
 
 try {
   await db.transaction(async (tx) => {
     await tx.execute(sql`
-    TRUNCATE TABLE participants, activities, absences RESTART IDENTITY; 
+    TRUNCATE TABLE participants, activities, activity_registrations, absences RESTART IDENTITY; 
     `);
 
     await tx.insert(participants).values([
@@ -67,84 +72,37 @@ try {
       },
     ]);
 
-    const participantIds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-    const activityIds = [1, 2, 3, 4, 5, 6, 7, 8];
+    await tx.insert(activityRegistrations).values([
+      { participantId: 1, activityId: 1 },
+      { participantId: 2, activityId: 1 },
+      { participantId: 3, activityId: 1 },
+      { participantId: 4, activityId: 2 },
+      { participantId: 5, activityId: 2 },
+      { participantId: 6, activityId: 2 },
+      { participantId: 7, activityId: 3 },
+      { participantId: 8, activityId: 3 },
+      { participantId: 1, activityId: 4 },
+      { participantId: 3, activityId: 4 },
+      { participantId: 5, activityId: 5 },
+      { participantId: 7, activityId: 5 },
+      { participantId: 2, activityId: 6 },
+      { participantId: 4, activityId: 7 },
+      { participantId: 6, activityId: 8 },
+    ]);
 
     await tx.insert(absences).values([
+      { registrationId: 1, reason: "sjuk" },
+      { registrationId: 2, reason: "vab" },
       {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Sjukdom",
+        registrationId: 3,
+        reason: "annat",
+        note: "Läkarbesök",
       },
+      { registrationId: 4, reason: "sjuk" },
       {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Läkarbesök",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Sjukdom",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Familjeangelägenhet",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Förhinder på grund av arbete",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Transportproblem",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Personliga skäl",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Sjukdom",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Tandläkarebesök",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Tidigare inbokat möte",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Familjeangelägenhet",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Semester",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Transportproblem",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Personliga skäl",
-      },
-      {
-        participantId: fakerSV.helpers.arrayElement(participantIds),
-        activityId: fakerSV.helpers.arrayElement(activityIds),
-        reason: "Skada",
+        registrationId: 5,
+        reason: "annat",
+        note: "Tandläkarbesök",
       },
     ]);
   });

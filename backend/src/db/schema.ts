@@ -5,6 +5,7 @@ import {
   varchar,
   timestamp,
   check,
+  unique,
 } from "drizzle-orm/pg-core";
 
 export const participants = pgTable("participants", {
@@ -24,14 +25,26 @@ export const activities = pgTable(
   (table) => [check("time_check1", sql`${table.endsAt} > ${table.startsAt}`)],
 );
 
+export const activityRegistrations = pgTable(
+  "activity_registrations",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    participantId: integer("participant_id")
+      .references(() => participants.id)
+      .notNull(),
+    activityId: integer("activity_id")
+      .references(() => activities.id)
+      .notNull(),
+  },
+  (t) => [unique().on(t.participantId, t.activityId)],
+);
+
 export const absences = pgTable("absences", {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  participantId: integer("participant_id")
-    .references(() => participants.id)
-    .notNull(),
-  activityId: integer("activity_id")
-    .references(() => activities.id)
-    .notNull(),
+  registrationId: integer("registration_id")
+    .references(() => activityRegistrations.id)
+    .notNull()
+    .unique(),
   reason: varchar({ length: 255 }).notNull(),
   note: varchar({ length: 255 }),
   createdAt: timestamp({ withTimezone: true }).defaultNow().notNull(),
